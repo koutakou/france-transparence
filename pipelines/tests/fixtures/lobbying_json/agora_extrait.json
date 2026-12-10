@@ -1,0 +1,2418 @@
+{
+ "publications": [
+  {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "SUNROCK",
+   "categorieOrganisation": {
+    "code": "SCOMCIV",
+    "label": "Société commerciale et civile (autre que cabinet d’avocats et société de conseil)",
+    "categorie": "ENTREPRISE",
+    "notifSansChiffreAffaire": false
+   },
+   "adresse": "SUNROCK\n1 AVENUE D'ISLANDE",
+   "publierMonAdressePhysique": true,
+   "codePostal": "91170",
+   "ville": "VILLEBON S/ YVETTE",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": false,
+   "publierMonTelephoneDeContact": true,
+   "telephoneDeContact": "01 83 62 12 46",
+   "lienSiteWeb": "http://www.sunrock.fr",
+   "dirigeants": [
+    {
+     "civilite": "M",
+     "nom": "DRUON",
+     "prenom": "Damien",
+     "fonction": "Gérant"
+    }
+   ],
+   "collaborateurs": [
+    {
+     "civilite": "M",
+     "nom": "DURBIANO",
+     "prenom": "Richard",
+     "fonction": "Directeur Développement"
+    },
+    {
+     "civilite": "M",
+     "nom": "DRUON",
+     "prenom": "Damien",
+     "fonction": "Gérant"
+    }
+   ],
+   "declarationTiers": false,
+   "clients": [],
+   "declarationOrgaAppartenance": true,
+   "affiliations": [
+    {
+     "denomination": "GROUPE INDUSTRIE MATERIEL DEFENSE TERRES",
+     "identifiantNational": "344322722",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "activites": {
+    "listSecteursActivites": [
+     {
+      "code": "SECURITE",
+      "label": "Défense, sécurité",
+      "categorie": null,
+      "ordre": 7
+     }
+    ],
+    "listNiveauIntervention": [
+     {
+      "code": "LOCAL",
+      "label": "Local",
+      "categorie": null,
+      "ordre": 1
+     },
+     {
+      "code": "NATIONAL",
+      "label": "National",
+      "categorie": null,
+      "ordre": 2
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 40191,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "exerciceId": 38044,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": true
+     }
+    }
+   ],
+   "isActivitesPubliees": false,
+   "identifiantNational": "497632109",
+   "datePremierePublication": "13/02/2025 09:39:12",
+   "dateCreation": "20/02/2025 14:55:17"
+  },
+  {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "FRANCE INDUSTRIE",
+   "categorieOrganisation": {
+    "code": "ASSTION",
+    "label": "Association",
+    "categorie": "ORG_NO_GOUV",
+    "notifSansChiffreAffaire": true
+   },
+   "adresse": "17 RUE DE L'AMIRAL HAMELIN",
+   "publierMonAdressePhysique": true,
+   "codePostal": "75116",
+   "ville": "PARIS 16",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": false,
+   "publierMonTelephoneDeContact": true,
+   "telephoneDeContact": "01 72 60 54 30",
+   "lienSiteWeb": "https://www.franceindustrie.org/",
+   "lienPageTwitter": "https://twitter.com/FR_Industrie",
+   "lienListeTiers": "https://www.franceindustrie.org/nos-membres/",
+   "lienPageLinkedin": "https://www.linkedin.com/company/france-industrie-cigfi/",
+   "dirigeants": [
+    {
+     "civilite": "M",
+     "nom": "MOULIN WRIGHT",
+     "prenom": "Vincent",
+     "fonction": "Directeur général"
+    },
+    {
+     "civilite": "M",
+     "nom": "SAUBOT",
+     "prenom": "Alexandre",
+     "fonction": "Président"
+    },
+    {
+     "civilite": "M",
+     "nom": "CAINE",
+     "prenom": "Patrice",
+     "fonction": "Vice-président"
+    }
+   ],
+   "collaborateurs": [
+    {
+     "civilite": "M",
+     "nom": "MOULIN WRIGHT",
+     "prenom": "Vincent",
+     "fonction": "Directeur général"
+    },
+    {
+     "civilite": "MME",
+     "nom": "JULLIEN",
+     "prenom": "Murielle",
+     "fonction": "Directrice des Affaires publiques"
+    },
+    {
+     "civilite": "M",
+     "nom": "THIERRY",
+     "prenom": "Jean-Philippe",
+     "fonction": "Directeur Innovation et Industrie du Futur"
+    },
+    {
+     "civilite": "M",
+     "nom": "DE SINGLY",
+     "prenom": "Bertrand",
+     "fonction": "Directeur général adjoint"
+    },
+    {
+     "civilite": "MME",
+     "nom": "MERLY",
+     "prenom": "Grégory",
+     "fonction": "Directeur des Affaires européennes"
+    },
+    {
+     "civilite": "M",
+     "nom": "LAUGEL",
+     "prenom": "Tanguy",
+     "fonction": "Manger Affaires européennes"
+    }
+   ],
+   "declarationTiers": true,
+   "clients": [
+    {
+     "denomination": "AIR LIQUIDE FRANCE INDUSTRIE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "314119504",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "AIRBUS SAS",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "383474814",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ALLIANCE DES MINERAIS MINERAUX ET METAUX - A3M",
+     "dateAjout": "03-10-2019 19:29",
+     "dateCessation": "01/01/2026",
+     "ancienClient": false,
+     "identifiantNational": "801944315",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ALSTOM TRANSPORT SA",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "389191982",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ALUMINIUM FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "502934029",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "APERAM STAINLESS SERVICES & SOLUTIONS FRANCE",
+     "dateAjout": "31-03-2025 15:04",
+     "ancienClient": false,
+     "identifiantNational": "399403435",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ARCELORMITTAL FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "562094425",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ARKEMA FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "319632790",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ASS NATIONALE IND. AGRO ALIMENTAIRES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "302664784",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ASS UNION FRANCAISE DE L'ELECTRICITE",
+     "dateAjout": "20-11-2020 16:10",
+     "ancienClient": false,
+     "identifiantNational": "432492007",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "AVRIL",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "799403050",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "BIOMERIEUX SA",
+     "dateAjout": "31-03-2025 15:26",
+     "ancienClient": false,
+     "identifiantNational": "673620399",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CAP GEMINI",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "330703844",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "COMITE CONSTRUCTEURS FRANCAIS AUTOMOBILE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "775671662",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "COMPAGNIE DE SAINT-GOBAIN",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "542039532",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "COMPAGNIE FINANCIERE ET DE PARTICIPATIONS ROULLIER",
+     "dateAjout": "31-03-2025 15:35",
+     "ancienClient": false,
+     "identifiantNational": "313642548",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CONFED FR FABRIC PAPIER CARTON CELLULOSE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "309481406",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CONSTELLIUM NEUF BRISACH",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "807641360",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "DALKIA",
+     "dateAjout": "20-11-2020 16:04",
+     "ancienClient": false,
+     "identifiantNational": "456500537",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "DANONE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-03-2024 17:30",
+     "ancienClient": true,
+     "identifiantNational": "552032534",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "DASSAULT AVIATION",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "712042456",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ELECTRICITE DE FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "552081317",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ENEDIS",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "444608442",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ENGIE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "542107651",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ERAMET",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "632045381",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FAURECIA",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "542005376",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FED IDUST ELECTR ELECTRONIQUES  COMMUNIC",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "775688443",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERAT INDUST PEINT VERNI COU",
+     "dateAjout": "31-03-2025 21:27",
+     "ancienClient": false,
+     "identifiantNational": "784359366",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERAT SYNDIC INDUSTR VERRE",
+     "dateAjout": "10-11-2023 14:06",
+     "ancienClient": false,
+     "identifiantNational": "784359234",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION DE LA PLASTURGIE ET DES COMPOSITES",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-12-2021 15:08",
+     "dateCessation": "31/12/2020",
+     "ancienClient": true,
+     "identifiantNational": "304153927",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION DES ENTREPRISES  DE LA BEAUTE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784717167",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION DES INDUSTRIES DES EQUIPEMENTS POUR VEHICULES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "513481564",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION DES INDUSTRIES MECANIQUES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "775671688",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION FR DES INDUSTRIES DE SANTE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "481770725",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FEDERATION FRANCAISE DE INDUSTRIELS DE LA PREFABRICATION BETON",
+     "dateAjout": "20-11-2020 16:09",
+     "ancienClient": false,
+     "identifiantNational": "384441937",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FIVES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "542023841",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FRANCE CHIMIE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784358855",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FRANCE CIMENT",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784359846",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FRANCE HYDROGÈNE",
+     "dateAjout": "22-12-2021 15:01",
+     "dateDesactivation": "01-01-2025 18:44",
+     "ancienClient": true,
+     "identifiantNational": "419636303",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "FÉDÉRATION DES INDUSTRIES DES EQUIPEMENTS POUR VÉHICULES",
+     "dateAjout": "31-03-2025 21:26",
+     "ancienClient": false,
+     "identifiantNational": "785425836",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GRDF",
+     "dateAjout": "22-03-2024 17:32",
+     "ancienClient": false,
+     "identifiantNational": "444786511",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPE DES FEDERATIONS INDUSTRIELLES",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-12-2021 14:28",
+     "dateCessation": "01/09/2019",
+     "ancienClient": true,
+     "identifiantNational": "404091621",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPE INDUSTRIE MATERIEL DEFENSE TERRES",
+     "dateAjout": "10-11-2023 14:04",
+     "ancienClient": false,
+     "identifiantNational": "344322722",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPE SEB FRANCE",
+     "dateAjout": "20-11-2020 16:06",
+     "ancienClient": false,
+     "identifiantNational": "440410637",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPEMENT DES INDUSTRIELS FRANCAIS DE L'ENERGIE NUCLEAIRE (GIFEN)",
+     "dateAjout": "20-11-2020 16:11",
+     "ancienClient": false,
+     "identifiantNational": "842871220",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPEMENT DES INDUSTRIES DE CONSTRUCTION ET ACTIVITES NAVALES",
+     "dateAjout": "22-12-2021 15:03",
+     "ancienClient": false,
+     "identifiantNational": "784360109",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "GROUPEMENT INDUSTR FSES AERONAUT SPACIAL",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784668394",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "HERMES INTERNATIONAL",
+     "dateAjout": "20-11-2020 16:05",
+     "ancienClient": false,
+     "identifiantNational": "572076396",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "IDEMIA FRANCE",
+     "dateAjout": "22-12-2021 14:34",
+     "ancienClient": false,
+     "identifiantNational": "340709534",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "IMERYS",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-03-2024 17:30",
+     "ancienClient": true,
+     "identifiantNational": "562008151",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "L'OREAL",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "632012100",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "LAFARGE FRANCE",
+     "dateAjout": "09-11-2023 19:17",
+     "ancienClient": false,
+     "identifiantNational": "422288092",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "LE CERCLE DE L'INDUSTRIE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-12-2021 14:30",
+     "dateCessation": "01/09/2019",
+     "ancienClient": true,
+     "identifiantNational": "394192389",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "LES LABORATOIRES SERVIER",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "085480796",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "LESAFFRE INTERNATIONAL",
+     "dateAjout": "31-03-2025 15:32",
+     "ancienClient": false,
+     "identifiantNational": "434011458",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "MANUF FRANC PNEUMATIQ MICHELIN",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "855200507",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "NATRAN",
+     "dateAjout": "09-11-2023 19:16",
+     "ancienClient": false,
+     "identifiantNational": "440117620",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "NAVAL GROUP",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "441133808",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "NEXANS FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "428593230",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "NOKIA SOLUTIONS AND NETWORKS FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "493466361",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ORANGE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "380129866",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ORANO SA",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "330956871",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "P.F.A.",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "09-11-2023 19:08",
+     "ancienClient": true,
+     "identifiantNational": "424812410",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "PIERRE FABRE SA",
+     "dateAjout": "31-03-2025 15:00",
+     "ancienClient": false,
+     "identifiantNational": "662006170",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "PLATEFORME DE LA FILIERE AUTOMOBILE",
+     "dateAjout": "22-12-2021 14:51",
+     "ancienClient": false,
+     "identifiantNational": "524965019",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "POLYVIA",
+     "dateAjout": "22-12-2021 15:07",
+     "ancienClient": false,
+     "identifiantNational": "480178862",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "REGIE AUTONOME DES TRANSPORTS PARISIENS",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "775663438",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "ROBERT BOSCH FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "09-11-2023 19:06",
+     "ancienClient": true,
+     "identifiantNational": "572067684",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SAFRAN",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "562082909",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SANOFI-AVENTIS GROUPE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateCessation": "31/12/2023",
+     "ancienClient": false,
+     "identifiantNational": "403335938",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SCHNEIDER ELECTRIC FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "421106709",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SIEMENS S.A.S",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "562016774",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SNCF",
+     "dateAjout": "09-11-2023 19:09",
+     "dateCessation": "25/03/2021",
+     "ancienClient": false,
+     "identifiantNational": "808332670",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SNF GROUP",
+     "dateAjout": "31-03-2025 15:42",
+     "ancienClient": false,
+     "identifiantNational": "312327737",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SOCIETE DE GESTION DE LA FIPEC",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "320607955",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SOCIETE NATIONALE SNCF",
+     "dateAjout": "31-01-2022 10:28",
+     "ancienClient": false,
+     "identifiantNational": "H659245363",
+     "typeIdentifiantNational": "HATVP"
+    },
+    {
+     "denomination": "SOLVAY FLUORES FRANCE",
+     "dateAjout": "31-03-2025 15:46",
+     "ancienClient": false,
+     "identifiantNational": "414574152",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SOLVAY OPERATIONS FRANCE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateCessation": "10/11/2021",
+     "ancienClient": false,
+     "identifiantNational": "414574053",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "STMICROELECTRONICS (CROLLES 2) SAS",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "399395581",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SUEZ GROUPE",
+     "dateAjout": "03-10-2019 19:29",
+     "dateCessation": "01/01/2023",
+     "ancienClient": false,
+     "identifiantNational": "410118608",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "TEREOS FRANCE",
+     "dateAjout": "31-03-2025 14:59",
+     "ancienClient": false,
+     "identifiantNational": "533247979",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "THALES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "552059024",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "TOTALENERGIES SE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "542051180",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UFIP ENERGIES ET MOBILITES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784668527",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNIDEN",
+     "dateAjout": "10-11-2023 14:08",
+     "ancienClient": false,
+     "identifiantNational": "434856894",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNION DES INDUSTRIES ET DES METIERS DE LA METALLURGIE",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784717191",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNION INDUSTRIES TEXTILES",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784357352",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNION NATION INDUSTR AMEUBL",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "784522559",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNION NATIONAL INDUS CARRIERE MATERIEL",
+     "dateAjout": "10-11-2023 16:07",
+     "ancienClient": false,
+     "identifiantNational": "784717043",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "VALLOUREC",
+     "dateAjout": "03-10-2019 19:29",
+     "dateDesactivation": "22-03-2024 17:33",
+     "ancienClient": true,
+     "identifiantNational": "552142200",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "VEOLIA ENVIRONNEMENT",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "403210032",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "VERALIA",
+     "dateAjout": "31-03-2025 15:45",
+     "ancienClient": false,
+     "identifiantNational": "669200305",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "VICAT",
+     "dateAjout": "03-10-2019 19:29",
+     "ancienClient": false,
+     "identifiantNational": "057505539",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "declarationOrgaAppartenance": false,
+   "affiliations": [],
+   "activites": {
+    "listSecteursActivites": [
+     {
+      "code": "COMMERCE",
+      "label": "Commerce extérieur",
+      "categorie": null,
+      "ordre": 5
+     },
+     {
+      "code": "CONSO",
+      "label": "Concurrence, consommation",
+      "categorie": null,
+      "ordre": 6
+     },
+     {
+      "code": "SECURITE",
+      "label": "Défense, sécurité",
+      "categorie": null,
+      "ordre": 7
+     },
+     {
+      "code": "ECONOMIE",
+      "label": "Economie",
+      "categorie": null,
+      "ordre": 8
+     },
+     {
+      "code": "EDUCATION",
+      "label": "Éducation, enseignement, formation",
+      "categorie": null,
+      "ordre": 9
+     },
+     {
+      "code": "EMPLOI",
+      "label": "Emploi, solidarité",
+      "categorie": null,
+      "ordre": 10
+     },
+     {
+      "code": "ENERGIE",
+      "label": "Energie",
+      "categorie": null,
+      "ordre": 11
+     },
+     {
+      "code": "RECHERCHE",
+      "label": "Enseignement supérieur, recherche, innovation",
+      "categorie": null,
+      "ordre": 12
+     },
+     {
+      "code": "FINANCES",
+      "label": "Finances publiques",
+      "categorie": null,
+      "ordre": 13
+     },
+     {
+      "code": "ENVIRONNEMENT",
+      "label": "Environnement",
+      "categorie": null,
+      "ordre": 15
+     },
+     {
+      "code": "NUMERIQUE",
+      "label": "Numérique",
+      "categorie": null,
+      "ordre": 19
+     },
+     {
+      "code": "PROPINT",
+      "label": "Propriété intellectuelle",
+      "categorie": null,
+      "ordre": 23
+     }
+    ],
+    "listNiveauIntervention": [
+     {
+      "code": "NATIONAL",
+      "label": "National",
+      "categorie": null,
+      "ordre": 2
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 40210,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "16/03/2026 à 22:25:40",
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 400 000 euros et < 500 000 euros",
+      "nombreSalaries": 1.3,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "17/03/2026 à 08:08:50",
+         "identifiantFiche": "Y3G7MY9V",
+         "objet": "Echanger sur le Mécanisme d'Ajustement Carbone aux Frontières (MACF) et les problématiques de décarbonation",
+         "domainesIntervention": [
+          "Commerce extérieur",
+          "Energie",
+          "Environnement"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Titulaire d'un emploi à la décision du Gouvernement",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Economie et finances, Environnement, énergie et mer"
+           ],
+           "decisionsConcernees": [
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "FRANCE INDUSTRIE (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "17/03/2026 à 21:51:19",
+         "identifiantFiche": "Y3K4MYQH",
+         "objet": "Echanger sur les enjeux économiques et budgétaires nécessaires pour la réindustrialisation",
+         "domainesIntervention": [
+          "Economie",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Premier ministre, Economie et finances"
+           ],
+           "decisionsConcernees": [
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique",
+            "Inviter ou organiser des évènements, des rencontres ou des activités promotionnelles"
+           ],
+           "tiers": [
+            "FRANCE INDUSTRIE (en propre)"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 35276,
+      "noActivite": false,
+      "nombreActivite": 14,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "31/03/2025 à 17:16:08",
+      "dateDebut": "01-01-2024",
+      "dateFin": "31-12-2024",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 400 000 euros et < 500 000 euros",
+      "nombreSalaries": 1.3,
+      "activites": [],
+      "exerciceId": 28927,
+      "noActivite": false,
+      "nombreActivite": 13,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "06/03/2024 à 11:39:54",
+      "dateDebut": "01-01-2023",
+      "dateFin": "31-12-2023",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 300 000 euros et < 400 000 euros",
+      "nombreSalaries": 1.3,
+      "activites": [],
+      "exerciceId": 24040,
+      "noActivite": false,
+      "nombreActivite": 11,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "21/03/2023 à 13:50:39",
+      "dateDebut": "01-01-2022",
+      "dateFin": "31-12-2022",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 200 000 euros et < 300 000 euros",
+      "nombreSalaries": 6.0,
+      "activites": [],
+      "exerciceId": 15501,
+      "noActivite": false,
+      "nombreActivite": 15,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "24/01/2022 à 11:18:27",
+      "dateDebut": "01-01-2021",
+      "dateFin": "31-12-2021",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 200 000 euros et < 300 000 euros",
+      "nombreSalaries": 5.0,
+      "activites": [],
+      "exerciceId": 8299,
+      "noActivite": false,
+      "nombreActivite": 13,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "27/03/2021 à 14:01:49",
+      "dateDebut": "01-01-2020",
+      "dateFin": "31-12-2020",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 200 000 euros et < 300 000 euros",
+      "nombreSalaries": 7.0,
+      "activites": [],
+      "exerciceId": 10241,
+      "noActivite": false,
+      "nombreActivite": 12,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "06/03/2021 à 14:04:06",
+      "dateDebut": "01-01-2019",
+      "dateFin": "31-12-2019",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 300 000 euros et < 400 000 euros",
+      "nombreSalaries": 5.0,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "20/11/2020 à 16:18:33",
+         "identifiantFiche": "2Y3KOXRH",
+         "objet": "Contribution au Grand Débat National lancé par le Président de la République. Réindustrialiser la France pour pérenniser notre modèle socioéconomique",
+         "domainesIntervention": [
+          "Politique industrielle"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Collaborateur du Président de la République",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Premier ministre, Aménagement du territoire, ruralité et collectivités territoriales, Economie et finances, Environnement, énergie et mer"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête"
+           ],
+           "tiers": [
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)"
+           ],
+           "observation": "Contribution de France Industrie au Grand Débat National, publiée le 2 avril 2019: https://www.franceindustrie.org/grand-debat-france-industrie-formule-10-propositions-pour-lindustrie-francaise/"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "06/03/2021 à 14:05:04",
+         "identifiantFiche": "5DHMTOZV",
+         "objet": "Projet de loi de finances 2020: diminuer la fiscalité de production pour l'industrie",
+         "domainesIntervention": [
+          "Politique industrielle",
+          "Budget"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Collaborateur du Président de la République",
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Membre du Gouvernement ou membre de cabinet ministériel - Premier ministre, Economie et finances, Environnement, énergie et mer"
+           ],
+           "decisionsConcernees": [
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête"
+           ],
+           "tiers": [
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)",
+            "FRANCE INDUSTRIE (en propre)"
+           ],
+           "observation": "Contribution de France Industrie aux travaux du Pacte productif pour le plein emploi en 2025, visant à améliorer la compétitivité du \"site France\""
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 8298,
+      "noActivite": false,
+      "nombreActivite": 8,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    }
+   ],
+   "isActivitesPubliees": true,
+   "identifiantNational": "840718597",
+   "datePremierePublication": "03/10/2019 19:29:23",
+   "dateCreation": "30/12/2025 20:59:21",
+   "dateDernierePublicationActivite": "17/03/2026 22:08:13"
+  },
+  {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "CONVICTIONS' AFFAIRES PUBLIQUES",
+   "categorieOrganisation": {
+    "code": "CABCON",
+    "label": "Cabinet de conseil",
+    "categorie": "JURISTE",
+    "notifSansChiffreAffaire": false
+   },
+   "adresse": "85 RUE DU GENERAL DE GAULLE ST GILLES",
+   "publierMonAdressePhysique": true,
+   "codePostal": "97434",
+   "ville": "SAINT-PAUL",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": false,
+   "publierMonTelephoneDeContact": true,
+   "telephoneDeContact": "+262693407733",
+   "lienSiteWeb": "https://www.convictionsap.com/",
+   "lienPageLinkedin": "https://www.linkedin.com/company/convictionsasp/",
+   "dirigeants": [],
+   "collaborateurs": [],
+   "declarationTiers": true,
+   "clients": [
+    {
+     "denomination": "ASS REUNION INTERPROFESS BETAIL VIANDES",
+     "dateAjout": "01-12-2020 11:50",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "316344837",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CENTRE D'IMAGERIE MEDICALE DE SAINT-BENOIT",
+     "dateAjout": "19-03-2024 11:32",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "450226246",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CHAMBRE DEPARTEMENTALE NOTAIRES REUNION",
+     "dateAjout": "01-12-2020 11:37",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "314694860",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "COLLECTIF DU MONDE ÉCONOMIQUE DE MAYOTTE",
+     "dateAjout": "10-03-2022 07:50",
+     "dateDesactivation": "01-03-2024 13:39",
+     "ancienClient": true,
+     "identifiantNational": "H543623435",
+     "typeIdentifiantNational": "HATVP"
+    },
+    {
+     "denomination": "HOLCIM (REUNION)",
+     "dateAjout": "01-03-2024 13:42",
+     "dateDesactivation": "01-03-2024 13:43",
+     "ancienClient": true,
+     "identifiantNational": "310863014",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "INSTITUT RECHERCHE POUR LE DEVELOPPEMENT",
+     "dateAjout": "01-12-2020 12:02",
+     "dateDesactivation": "01-12-2020 12:04",
+     "ancienClient": true,
+     "identifiantNational": "180006025",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "MASKAREIGNES",
+     "dateAjout": "21-03-2023 12:53",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "884052101",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "RUNEO",
+     "dateAjout": "19-03-2024 11:33",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "817502453",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "SAS GROUPE LES FLAMBOYANTS",
+     "dateAjout": "01-12-2020 11:36",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "478274392",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "UNION REUNIONNAISE COOPERATIVE AGRICOLE",
+     "dateAjout": "01-12-2020 12:02",
+     "dateDesactivation": "28-02-2025 14:22",
+     "ancienClient": true,
+     "identifiantNational": "324156660",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "declarationOrgaAppartenance": true,
+   "affiliations": [
+    {
+     "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE REUNION",
+     "identifiantNational": "381367945",
+     "typeIdentifiantNational": "SIREN"
+    },
+    {
+     "denomination": "CONFED GENERALE PETITES MOYENNES ENTREPR",
+     "identifiantNational": "316809367",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "activites": {
+    "listSecteursActivites": [
+     {
+      "code": "AGRI",
+      "label": "Agriculture, agroalimentaire",
+      "categorie": null,
+      "ordre": 2
+     },
+     {
+      "code": "SECURITE",
+      "label": "Défense, sécurité",
+      "categorie": null,
+      "ordre": 7
+     },
+     {
+      "code": "ECONOMIE",
+      "label": "Economie",
+      "categorie": null,
+      "ordre": 8
+     },
+     {
+      "code": "RECHERCHE",
+      "label": "Enseignement supérieur, recherche, innovation",
+      "categorie": null,
+      "ordre": 12
+     },
+     {
+      "code": "OUTREMER",
+      "label": "Outre-mer",
+      "categorie": null,
+      "ordre": 20
+     },
+     {
+      "code": "PUBLIC",
+      "label": "Pouvoirs publics et institutions",
+      "categorie": null,
+      "ordre": 21
+     },
+     {
+      "code": "PROREG",
+      "label": "Entreprises et professions libérales",
+      "categorie": null,
+      "ordre": 22
+     },
+     {
+      "code": "SANTE",
+      "label": "Santé",
+      "categorie": null,
+      "ordre": 25
+     },
+     {
+      "code": "SPORTS",
+      "label": "Sports, loisirs, tourisme",
+      "categorie": null,
+      "ordre": 27
+     }
+    ],
+    "listNiveauIntervention": [
+     {
+      "code": "LOCAL",
+      "label": "Local",
+      "categorie": null,
+      "ordre": 1
+     },
+     {
+      "code": "NATIONAL",
+      "label": "National",
+      "categorie": null,
+      "ordre": 2
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2024",
+      "dateFin": "01-04-2024",
+      "exerciceId": 30336,
+      "noActivite": true,
+      "nombreActivite": 0,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "16/04/2024 à 09:48:04",
+      "dateDebut": "01-01-2023",
+      "dateFin": "31-12-2023",
+      "chiffreAffaire": "< 100 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 0.3,
+      "activites": [],
+      "exerciceId": 25001,
+      "noActivite": false,
+      "nombreActivite": 3,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "30/03/2023 à 10:44:16",
+      "dateDebut": "01-01-2022",
+      "dateFin": "31-12-2022",
+      "chiffreAffaire": "< 100 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [],
+      "exerciceId": 15711,
+      "noActivite": false,
+      "nombreActivite": 2,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "16/03/2022 à 10:08:54",
+      "dateDebut": "01-01-2021",
+      "dateFin": "31-12-2021",
+      "chiffreAffaire": "< 100 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "> = 25 000 euros et < 50 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [],
+      "exerciceId": 11792,
+      "noActivite": false,
+      "nombreActivite": 6,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "29/12/2020 à 07:56:41",
+      "dateDebut": "01-01-2020",
+      "dateFin": "31-12-2020",
+      "chiffreAffaire": "< 100 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [],
+      "exerciceId": 11584,
+      "noActivite": false,
+      "nombreActivite": 4,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    }
+   ],
+   "isActivitesPubliees": true,
+   "dateCessation": "01/04/2024",
+   "motifDesinscription": "CESSATION",
+   "identifiantNational": "881455091",
+   "datePremierePublication": "08/12/2020 12:56:44",
+   "dateCreation": "19/03/2024 11:35:04",
+   "dateDernierePublicationActivite": "02/04/2024 13:05:41"
+  },
+  {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE",
+   "nomUsage": "MEDEF ALSACE",
+   "categorieOrganisation": {
+    "code": "ORGSYN",
+    "label": "Organisation syndicale et professionnelle",
+    "categorie": "GROUP_PRO",
+    "notifSansChiffreAffaire": true
+   },
+   "publierMonAdressePhysique": false,
+   "codePostal": "68000",
+   "ville": "COLMAR",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": false,
+   "publierMonTelephoneDeContact": false,
+   "lienSiteWeb": "http://medef-alsace.com/",
+   "lienPageTwitter": "https://twitter.com/MEDEFAlsace",
+   "lienPageFacebook": "https://www.facebook.com/MEDEF-Alsace-138319593007891/",
+   "lienPageLinkedin": "https://www.linkedin.com/company/740419/admin/overview/",
+   "dirigeants": [
+    {
+     "civilite": "M",
+     "nom": "FAVRE",
+     "prenom": "Franck",
+     "fonction": "President"
+    }
+   ],
+   "collaborateurs": [
+    {
+     "civilite": "M",
+     "nom": "FAVRE",
+     "prenom": "Franck",
+     "fonction": "Président"
+    }
+   ],
+   "declarationTiers": false,
+   "clients": [],
+   "declarationOrgaAppartenance": true,
+   "affiliations": [
+    {
+     "denomination": "MOUVEMENT DES ENTREPRISES DE FRANCE",
+     "identifiantNational": "784668618",
+     "typeIdentifiantNational": "SIREN"
+    }
+   ],
+   "activites": {
+    "listSecteursActivites": [
+     {
+      "code": "FINANCE",
+      "label": "Banques, assurances, secteur financier et extra financier",
+      "categorie": null,
+      "ordre": 4
+     },
+     {
+      "code": "COMMERCE",
+      "label": "Commerce extérieur",
+      "categorie": null,
+      "ordre": 5
+     },
+     {
+      "code": "CONSO",
+      "label": "Concurrence, consommation",
+      "categorie": null,
+      "ordre": 6
+     },
+     {
+      "code": "SECURITE",
+      "label": "Défense, sécurité",
+      "categorie": null,
+      "ordre": 7
+     },
+     {
+      "code": "ECONOMIE",
+      "label": "Economie",
+      "categorie": null,
+      "ordre": 8
+     },
+     {
+      "code": "EDUCATION",
+      "label": "Éducation, enseignement, formation",
+      "categorie": null,
+      "ordre": 9
+     },
+     {
+      "code": "EMPLOI",
+      "label": "Emploi, solidarité",
+      "categorie": null,
+      "ordre": 10
+     },
+     {
+      "code": "ENERGIE",
+      "label": "Energie",
+      "categorie": null,
+      "ordre": 11
+     },
+     {
+      "code": "RECHERCHE",
+      "label": "Enseignement supérieur, recherche, innovation",
+      "categorie": null,
+      "ordre": 12
+     },
+     {
+      "code": "FINANCES",
+      "label": "Finances publiques",
+      "categorie": null,
+      "ordre": 13
+     },
+     {
+      "code": "ENTREPRISE",
+      "label": "Gouvernance d’entreprise",
+      "categorie": null,
+      "ordre": 14
+     },
+     {
+      "code": "JUSTICE",
+      "label": "Justice",
+      "categorie": null,
+      "ordre": 16
+     },
+     {
+      "code": "AMENAGEMENT",
+      "label": "Construction, logement, aménagement du territoire",
+      "categorie": null,
+      "ordre": 17
+     },
+     {
+      "code": "NUMERIQUE",
+      "label": "Numérique",
+      "categorie": null,
+      "ordre": 19
+     },
+     {
+      "code": "PUBLIC",
+      "label": "Pouvoirs publics et institutions",
+      "categorie": null,
+      "ordre": 21
+     },
+     {
+      "code": "PROREG",
+      "label": "Entreprises et professions libérales",
+      "categorie": null,
+      "ordre": 22
+     },
+     {
+      "code": "SANTE",
+      "label": "Santé",
+      "categorie": null,
+      "ordre": 25
+     },
+     {
+      "code": "TRANSPORTS",
+      "label": "Transports, logistique",
+      "categorie": null,
+      "ordre": 29
+     }
+    ],
+    "listNiveauIntervention": [
+     {
+      "code": "LOCAL",
+      "label": "Local",
+      "categorie": null,
+      "ordre": 1
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 43062,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "26/03/2026 à 12:53:16",
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 12:40:39",
+         "identifiantFiche": "O3WIFR5H",
+         "objet": "Prévenir des conséquences de la mise en place ZFE pour les entreprises et leurs salariés et échanger sur le projet de Zone à Faibles Emissions (ZFE) au sein de M2A",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Mulhouse Alsace Agglomération"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre du 05/03/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 12:38:03",
+         "identifiantFiche": "9V0K7SQV",
+         "objet": "Echanger, partager les positions du MEDEF Alsace concernant l'emploi, la fiscalité locale, la compétitivité des entreprises, le logement des salariés ",
+         "domainesIntervention": [
+          "Economie",
+          "Entreprises et professions libérales",
+          "Emploi, solidarité"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Colmar Agglomération"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 07/03/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 12:45:23",
+         "identifiantFiche": "UVPE6763",
+         "objet": "Obtenir des aménagements, contreparties pour les entreprises alsaciennes concernant la taxe poids lourds dite R -PASS votée par la Collectivité Européenne d'Alsace",
+         "domainesIntervention": [
+          "Economie",
+          "Entreprises et professions libérales",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Conseil régional du Grand Est"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 16/06/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 13:04:42",
+         "identifiantFiche": "BHOWTSR3",
+         "objet": "Prévenir des impacts négatifs pour l'emploi des jeunes de la réforme des aides à l'apprentissage aux entreprises et échanges sur politique d' apprentissage ",
+         "domainesIntervention": [
+          "Economie",
+          "Emploi, solidarité"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Agent de l’État - Agent d’administration centrale de l’État"
+           ],
+           "decisionsConcernees": [
+            "Lois, y compris constitutionnelles"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 16/07/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 12:41:43",
+         "identifiantFiche": "YVIF9BJV",
+         "objet": "Obtenir des aménagements, contreparties pour les entreprises alsaciennes concernant la taxe poids lourds dite R -PASS votée par la Collectivité Européenne d'Alsace",
+         "domainesIntervention": [
+          "Economie",
+          "Entreprises et professions libérales",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Conseil départemental d'Alsace"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 04/03/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 14:13:47",
+         "identifiantFiche": "X3CZ78FV",
+         "objet": "Echanger, partager les positions du MEDEF Alsace sur la politique énergétique ",
+         "domainesIntervention": [
+          "Economie",
+          "Construction, logement, aménagement du territoire",
+          "Energie"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 26/05/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 12:39:13",
+         "identifiantFiche": "DVS2LKXV",
+         "objet": "Prévenir des difficultés pour les entreprises et leurs salariés du calendrier ZFE mis en place au sein de l'EMS",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Eurométropole de Strasbourg"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre du 10/04/2025"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "26/03/2026 à 14:02:00",
+         "identifiantFiche": "GVT1YZA3",
+         "objet": "Prévenir des difficultés pour les entreprises et leurs salariés du calendrier ZFE mis en place au sein de Strasbourg et de l'EMS",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Commune de Strasbourg"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre 11/04/2025"
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 37554,
+      "noActivite": false,
+      "nombreActivite": 8,
+      "commentaire": "montant correspondant à quote part cotisation au MEDEF national. Actions RI par présidence et élu(e)s pour le MEDEF Alsace",
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "29/03/2025 à 23:33:32",
+      "dateDebut": "01-01-2024",
+      "dateFin": "31-12-2024",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "> = 10 000 euros et < 25 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "29/03/2025 à 11:38:43",
+         "identifiantFiche": "EVJ6XYN3",
+         "objet": "Echanger, partager les positions du MEDEF concernant l'emploi, la fiscalité, la compétitivité des entreprises, le logement des salariés en Alsace",
+         "domainesIntervention": [
+          "Economie",
+          "Emploi, solidarité",
+          "Construction, logement, aménagement du territoire",
+          "Finances publiques",
+          "Energie"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Titulaire d'un emploi à la décision du Gouvernement"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Inviter ou organiser des évènements, des rencontres ou des activités promotionnelles"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "29/03/2025 à 11:41:50",
+         "identifiantFiche": "SVFGJEW3",
+         "objet": "Obtenir la suppression , aménagements, contreparties pour les entreprises alsaciennes concernant la taxe poids lourds dite R -PASS votée par la Collectivité Européenne d'Alsace",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Conseil départemental d'Alsace"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Inviter ou organiser des évènements, des rencontres ou des activités promotionnelles"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "29/03/2025 à 11:43:15",
+         "identifiantFiche": "A3YUCTLV",
+         "objet": "Exposer les conséquences et risques pour les entreprises et l'économie alsaciennes du projet de taxe poids lourds dite R -PASS par la Collectivité Européenne d'Alsace",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires",
+            "Élu ou membre de cabinet d'une collectivité territoriale - Conseil départemental d'Alsace"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Transmettre des suggestions afin d'influencer la rédaction d'une décision publique"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 29939,
+      "noActivite": false,
+      "nombreActivite": 3,
+      "commentaire": "montant correspondant à quote part cotisation au MEDEF national. Actions RI par présidence et élu(e)s pour le MEDEF Alsace",
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "29/03/2024 à 15:21:44",
+      "dateDebut": "01-01-2023",
+      "dateFin": "31-12-2023",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "29/03/2024 à 15:16:31",
+         "identifiantFiche": "ZV92ZNOH",
+         "objet": "Prévenir des impacts négatifs pour les entreprises et l'économie alsaciennes de la mise en place d'une fiscalité locale en matière de transports (R Pass, Ecotaxe)",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique",
+          "Finances publiques"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Député, sénateur, collaborateur du Président de l'Assemblée nationale ou du Président du Sénat, d’un député, d'un sénateur ou d'un groupe parlementaire, agents des services des assemblées parlementaires"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête",
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction",
+            "Inviter ou organiser des évènements, des rencontres ou des activités promotionnelles"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "29/03/2024 à 15:17:08",
+         "identifiantFiche": "A3YPMQE3",
+         "objet": "Prévenir des difficultés pour les entreprises et leurs salariés du calendrier ZFE mis en place au sein de l'EMS",
+         "domainesIntervention": [
+          "Economie",
+          "Transports, logistique"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Eurométropole de Strasbourg"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Organiser des discussions informelles ou des réunions en tête-à-tête"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 25690,
+      "noActivite": false,
+      "nombreActivite": 2,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "30/03/2023 à 10:02:23",
+      "dateDebut": "01-01-2022",
+      "dateFin": "31-12-2022",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [
+       {
+        "publicationCourante": {
+         "publicationDate": "30/03/2023 à 10:08:45",
+         "identifiantFiche": "PVXAW1G3",
+         "objet": "Exposer les conséquences et risques pour les entreprises et l'économie alsaciennes de la mise en place du projet de taxe poids lourds dite R -PASS par la Collectivité Européenne d'Alsace CeA",
+         "domainesIntervention": [
+          "Taxes",
+          "Transport de fret",
+          "Impact des transports marchands et collectifs",
+          "Industrie agroalimentaire",
+          "Infrastructures"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Conseil départemental d'Alsace"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre le 11 octobre 2022, dans le cadre de la délibération de la CEA a venir sur le projet R-PASS"
+          }
+         ]
+        }
+       },
+       {
+        "publicationCourante": {
+         "publicationDate": "30/03/2023 à 10:07:47",
+         "identifiantFiche": "Y3GFQCIV",
+         "objet": "Exposer les enjeux des Entreprises Sociales pour l’Habitat (ESH) pour les entreprises et leurs salariés, ainsi que les rôles des organisations patronales et leurs représentants dans ces organismes",
+         "domainesIntervention": [
+          "Logement",
+          "Construction"
+         ],
+         "actionsRepresentationInteret": [
+          {
+           "reponsablesPublics": [
+            "Élu ou membre de cabinet d'une collectivité territoriale - Colmar Agglomération"
+           ],
+           "decisionsConcernees": [
+            "Autres décisions publiques"
+           ],
+           "actionsMenees": [
+            "Transmettre aux décideurs publics des informations, expertises dans un objectif de conviction"
+           ],
+           "tiers": [
+            "MOUVEMENT DES ENTREPRISES DE FRANCE (en propre)"
+           ],
+           "observation": "rencontre le 25 novembre 2022"
+          }
+         ]
+        }
+       }
+      ],
+      "exerciceId": 17259,
+      "noActivite": false,
+      "nombreActivite": 2,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "29/03/2022 à 14:29:33",
+      "dateDebut": "01-01-2021",
+      "dateFin": "31-12-2021",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 0.0,
+      "exerciceId": 13292,
+      "noActivite": true,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "30/03/2021 à 16:22:33",
+      "dateDebut": "01-01-2020",
+      "dateFin": "31-12-2020",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 0.0,
+      "exerciceId": 10035,
+      "noActivite": true,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "17/08/2020 à 18:16:11",
+      "dateDebut": "01-01-2019",
+      "dateFin": "31-12-2019",
+      "hasNotChiffreAffaire": true,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 0.0,
+      "exerciceId": 5430,
+      "noActivite": true,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    }
+   ],
+   "isActivitesPubliees": true,
+   "identifiantNational": "433565678",
+   "datePremierePublication": "27/04/2018 17:44:18",
+   "dateCreation": "26/03/2026 12:31:04",
+   "dateDernierePublicationActivite": "26/03/2026 14:13:47"
+  },
+  {
+   "typeIdentifiantNational": "SIREN",
+   "denomination": "SKEZI",
+   "categorieOrganisation": {
+    "code": "SCOMCIV",
+    "label": "Société commerciale et civile (autre que cabinet d’avocats et société de conseil)",
+    "categorie": "ENTREPRISE",
+    "notifSansChiffreAffaire": false
+   },
+   "adresse": "1 Esplanade Augustin Aussedat",
+   "publierMonAdressePhysique": true,
+   "codePostal": "74960",
+   "ville": "Annecy",
+   "pays": "FRANCE",
+   "publierMonAdresseEmail": true,
+   "emailDeContact": "contact@skezi.eu",
+   "publierMonTelephoneDeContact": false,
+   "lienSiteWeb": "https://skezi.eu",
+   "lienPageTwitter": "https://twitter.com/Skezi_EU",
+   "lienPageLinkedin": "https://www.linkedin.com/company/skezi/",
+   "dirigeants": [
+    {
+     "civilite": "M",
+     "nom": "BERTOCCHIO",
+     "prenom": "Jean-Philippe",
+     "fonction": "Président"
+    }
+   ],
+   "collaborateurs": [
+    {
+     "civilite": "M",
+     "nom": "BERTOCCHIO",
+     "prenom": "Jean-Philippe",
+     "fonction": "Président"
+    }
+   ],
+   "declarationTiers": false,
+   "clients": [],
+   "declarationOrgaAppartenance": false,
+   "affiliations": [],
+   "activites": {
+    "listSecteursActivites": [
+     {
+      "code": "RECHERCHE",
+      "label": "Enseignement supérieur, recherche, innovation",
+      "categorie": null,
+      "ordre": 12
+     },
+     {
+      "code": "NUMERIQUE",
+      "label": "Numérique",
+      "categorie": null,
+      "ordre": 19
+     },
+     {
+      "code": "SANTE",
+      "label": "Santé",
+      "categorie": null,
+      "ordre": 25
+     }
+    ],
+    "listNiveauIntervention": [
+     {
+      "code": "NATIONAL",
+      "label": "National",
+      "categorie": null,
+      "ordre": 2
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2026",
+      "dateFin": "31-12-2026",
+      "exerciceId": 40551,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "08/04/2026 à 08:31:20",
+      "dateDebut": "01-01-2025",
+      "dateFin": "31-12-2025",
+      "exerciceId": 34912,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": true
+     }
+    },
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2024",
+      "dateFin": "31-12-2024",
+      "exerciceId": 31405,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "dateDebut": "01-01-2023",
+      "dateFin": "31-12-2023",
+      "exerciceId": 27116,
+      "noActivite": true,
+      "nombreActivite": 0,
+      "dateLd": "01-10-2023",
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "02/05/2023 à 08:11:30",
+      "dateDebut": "01-01-2022",
+      "dateFin": "31-12-2022",
+      "chiffreAffaire": "> = 100 000 euros et < 500 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 1.0,
+      "exerciceId": 18236,
+      "noActivite": false,
+      "nombreActivite": 0,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    },
+    {
+     "publicationCourante": {
+      "publicationDate": "30/03/2022 à 19:20:54",
+      "dateDebut": "01-01-2021",
+      "dateFin": "31-12-2021",
+      "chiffreAffaire": "> = 100 000 euros et < 500 000 euros",
+      "hasNotChiffreAffaire": false,
+      "montantDepense": "< 10 000 euros",
+      "nombreSalaries": 1.0,
+      "activites": [],
+      "exerciceId": 18237,
+      "noActivite": false,
+      "nombreActivite": 1,
+      "dispenseDeclaration": false,
+      "activitesRIE": false,
+      "defautDeclaration": false
+     }
+    }
+   ],
+   "isActivitesPubliees": true,
+   "identifiantNational": "892223603",
+   "datePremierePublication": "30/03/2022 19:13:33",
+   "dateCreation": "09/04/2024 08:08:29",
+   "dateDernierePublicationActivite": "31/03/2022 18:15:09"
+  }
+ ]
+}

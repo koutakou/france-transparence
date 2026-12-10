@@ -1,8 +1,13 @@
 """P8 — Lobbying : répertoire des représentants d'intérêts HATVP (AGORA, S4).
 
 Source : vues séparées CSV `https://www.hatvp.fr/agora/opendata/csv/Vues_Separees_CSV.zip`
-(~14 Mo, 15 tables, mise à jour quotidienne ~04h30). Le JSON intégral de 137 Mo
-n'est PAS utilisé (décision SOURCES.md P8). Licence Ouverte Etalab.
+(~14 Mo, 15 tables, mise à jour quotidienne ~04h30). Licence Ouverte Etalab.
+Repli : quand ce zip est inutilisable (vu le 09/12/2026 : publié sans aucun
+CSV) ou injoignable, les dix vues lues ici sont reconstruites depuis le JSON
+intégral (~140 Mo, `agora_repertoire_opendata.json`, même mise à jour
+nocturne) par `pipelines.lobbying_json`, qui refait la mise à plat de la
+HATVP à l'identique. Le repli est journalisé en WARNING et écrit dans
+`meta_sources` (URL et notes de S4) : on sait toujours d'où vient la donnée.
 
 Volumétrie réelle (constatée le 19/08/2026) : 4 067 entités (3 692 actives,
 375 désinscrites), 112 450 fiches d'activités, 24 424 exercices. ⚠ Les chiffres
@@ -80,8 +85,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import duckdb
+import requests
 
-from pipelines import db
+from pipelines import db, lobbying_json
 from pipelines.common import (
     RAW_DIR,
     assainir_texte_integral,
@@ -435,12 +441,16 @@ def assainir_lignes(lignes: list[tuple]) -> tuple[list[tuple], int]:
 # ---------------------------------------------------------------------------
 
 
+class VuesIncompletes(RuntimeError):
+    """Le zip HATVP ne contient pas toutes les vues lues ici."""
+
+
 def extraire_zip(chemin_zip: Path, dossier: Path) -> Path:
     """Extrait les seules vues requises du zip HATVP, retourne leur dossier.
 
     Le zip contient un répertoire racine `Vues_Separees/` (toléré absent).
     N'extrait que les 10 fichiers exploités (~103 Mo au lieu de 110) ;
-    RuntimeError si l'un d'eux manque dans l'archive.
+    VuesIncompletes si l'un d'eux manque dans l'archive.
     """
     dossier_csv = dossier / "Vues_Separees"
     dossier_csv.mkdir(parents=True, exist_ok=True)
@@ -450,7 +460,7 @@ def extraire_zip(chemin_zip: Path, dossier: Path) -> Path:
                    if Path(m).name in requis}
         manquants = sorted(requis - set(membres))
         if manquants:
-            raise RuntimeError(
+            raise VuesIncompletes(
                 f"vues CSV manquantes dans le zip HATVP : {manquants}")
         for nom, membre in membres.items():
             with z.open(membre) as src, open(dossier_csv / nom, "wb") as out:
@@ -864,6 +874,7 @@ def _accord(n: int, singulier: str, pluriel: str) -> str:
 
 def _lignes_alertes(donnees: dict, date_calcul: str) -> list[tuple]:
     """Lignes de la table partagée `alertes` (types lobbying uniquement)."""
+    url_source = (donnees.get("origine") or {}).get("url") or URL_ZIP
     lignes = []
     par_entite: dict[str, list] = {}
     for row in donnees["alertes_defaut"]:
@@ -902,7 +913,7 @@ def _lignes_alertes(donnees: dict, date_calcul: str) -> list[tuple]:
             detail,
             REGLE_DEFAUT,
             BASE_LEGALE,
-            url_fiche_hatvp(ident) or URL_ZIP,
+            url_fiche_hatvp(ident) or url_source,
             date_calcul,
         ))
 
@@ -931,14 +942,22 @@ def _lignes_alertes(donnees: dict, date_calcul: str) -> list[tuple]:
             "entité est comptée une fois, chacun de ses exercices flaggés "
             "l'est dans la ventilation.",
             BASE_LEGALE,
-            URL_ZIP,
+            url_source,
             date_calcul,
         ))
     return lignes
 
 
 def ecrire_db(conn, donnees: dict) -> dict:
-    """Écrit toutes les tables (remplacement complet) + alertes + meta. Commit."""
+    """Écrit toutes les tables (remplacement complet) + alertes + meta. Commit.
+
+    `donnees["origine"]` (posé par `executer`, absent = zip) dit d'où viennent
+    les vues : il choisit l'URL et la phrase d'origine de `meta_sources`.
+    """
+    origine = donnees.get("origine") or {}
+    url_source = origine.get("url") or URL_ZIP
+    phrase_origine = origine.get("phrase") or (
+        "Vues séparées CSV (le JSON intégral ne sert qu'en repli).")
     date_calcul = datetime.now(timezone.utc).isoformat(timespec="seconds")
     conn.executescript(_SCHEMA)
 
@@ -990,7 +1009,7 @@ def ecrire_db(conn, donnees: dict) -> dict:
         conn,
         source_id=ID_SOURCE,
         nom=NOM_SOURCE,
-        url=URL_ZIP,
+        url=url_source,
         licence=LICENCE,
         frequence=FREQUENCE,
         date_donnees=donnees["date_donnees"],
@@ -999,7 +1018,7 @@ def ecrire_db(conn, donnees: dict) -> dict:
             f"{stats['entites']} entités ({stats['entites_actives']} actives), "
             f"{stats['activites_total']} activités (détail 24 mois : "
             f"{stats['activites_detail']}), {stats['exercices']} exercices. "
-            f"Vues séparées CSV (le JSON de 137 Mo n'est pas utilisé). "
+            f"{phrase_origine} "
             f"Budgets en fourchettes natives. Flag défaut = liste officielle "
             f"HATVP (champ declaration_incomplete des vues = defautDeclaration "
             f"du JSON). NB : les volumes « 6 829 / 118 516 / 24 568 » cités en "
@@ -1018,15 +1037,52 @@ def ecrire_db(conn, donnees: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 
+def obtenir_vues(max_age_heures: float | None) -> tuple[Path, dict]:
+    """Dossier des dix vues, et d'où elles viennent.
+
+    Le zip des vues séparées d'abord. S'il est injoignable, illisible ou
+    incomplet, les vues sont reconstruites depuis le JSON intégral
+    (`pipelines.lobbying_json`). Si le JSON fait défaut lui aussi, l'échec
+    est franc : aucune donnée de la veille n'est resservie.
+    """
+    try:
+        chemin_zip = telecharger(URL_ZIP, DOSSIER_RAW / "Vues_Separees_CSV.zip",
+                                 max_age_heures=max_age_heures)
+        dossier_csv = extraire_zip(chemin_zip, DOSSIER_RAW)
+        return dossier_csv, {"code": "zip", "url": URL_ZIP, "phrase": (
+            "Vues séparées CSV (le JSON intégral ne sert qu'en repli).")}
+    except (VuesIncompletes, zipfile.BadZipFile, requests.RequestException) as e:
+        log.warning(
+            "vues séparées CSV inutilisables (%s) : REPLI sur le JSON intégral %s, "
+            "mis à plat ici à l'identique de la HATVP", e, lobbying_json.URL_JSON)
+        # Motif public, court : il est servi tel quel sur /donnees.
+        cause = ("zip publié sans toutes ses vues" if isinstance(e, VuesIncompletes)
+                 else "zip illisible" if isinstance(e, zipfile.BadZipFile)
+                 else "zip injoignable")
+    chemin_json = telecharger(
+        lobbying_json.URL_JSON, DOSSIER_RAW / "agora_repertoire_opendata.json",
+        max_age_heures=max_age_heures)
+    dossier_csv, comptes = lobbying_json.ecrire_vues(chemin_json, DOSSIER_RAW / "depuis_json")
+    log.info(
+        "vues reconstruites depuis le JSON : %d publications, %d exercices, "
+        "%d activités, %d actions, %d lignes de responsables publics",
+        comptes["publications"], comptes["exercices"], comptes["activites"],
+        comptes["actions"], comptes["responsables"])
+    return dossier_csv, {"code": "json", "url": lobbying_json.URL_JSON, "phrase": (
+        "Vues reconstruites depuis le JSON intégral de la HATVP, faute de vues "
+        f"séparées CSV utilisables ce jour ({cause}). Même mise à plat "
+        "que la HATVP, vérifiée contre ses vues officielles.")}
+
+
 def executer(chemin_db=None, max_age_heures: float | None = 6.0,
              aujourdhui: date | None = None) -> dict:
     """Pipeline complet : télécharge, extrait, construit, écrit. Retourne stats."""
     aujourdhui = aujourdhui or date.today()
-    chemin_zip = telecharger(URL_ZIP, DOSSIER_RAW / "Vues_Separees_CSV.zip",
-                             max_age_heures=max_age_heures)
-    dossier_csv = extraire_zip(chemin_zip, DOSSIER_RAW)
+    dossier_csv, origine = obtenir_vues(max_age_heures)
     donnees = construire(dossier_csv, aujourdhui)
+    donnees["origine"] = origine
     stats = donnees["stats"]
+    stats["origine"] = origine["code"]
 
     # Garde-fous : données réelles plausibles, sinon échec franc.
     if stats["entites"] < 1000:
@@ -1055,10 +1111,10 @@ def executer(chemin_db=None, max_age_heures: float | None = 6.0,
     log.info(
         "lobbying OK : %d entités, %d activités (détail %d), %d alertes défaut "
         "+ %d agrégat, %d valeur(s) assainie(s) (mojibake, contrôles C1 cp1252, "
-        "espaces), date_donnees=%s",
+        "espaces), date_donnees=%s, vues tirées du %s",
         stats["entites"], stats["activites_total"], stats["activites_detail"],
         stats["alertes_defaut"], stats["alertes_agregat"],
-        stats["valeurs_assainies"], stats["date_donnees"],
+        stats["valeurs_assainies"], stats["date_donnees"], stats["origine"],
     )
     return stats
 

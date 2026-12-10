@@ -167,7 +167,7 @@ Un module par pipeline : `pipelines/ingest_<source>.py`, exécutable par `python
 | `ingest-approch` | `ingest_approch.py` | P5 — projets d'achats (S9) |
 | `ingest-jorf` | `ingest_jorf.py` | P6 — Journal officiel (S3) |
 | `ingest-integrite` | `ingest_integrite.py` | P7 — HATVP liste + RNE (S14, S17) |
-| `ingest-lobbying` | `ingest_lobbying.py` | P8 — HATVP AGORA (S4) |
+| `ingest-lobbying` | `ingest_lobbying.py` | P8 — HATVP AGORA (S4). Vues séparées CSV ; repli sur le JSON intégral (`lobbying_json.py`) quand le zip est vide, illisible ou injoignable. |
 | `ingest-parlement` | `ingest_parlement.py` | P9 — AN + Sénat + Datan (S5, S6, S7) |
 | `ingest-financement` | `ingest_financement.py` | P10 — CNCCFP + aide publique aux partis (S25, S29, S37) |
 | `ingest-collectivites` | `ingest_collectivites.py` | P11 — OFGL (S16) |
