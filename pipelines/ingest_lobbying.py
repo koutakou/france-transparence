@@ -81,6 +81,7 @@ from __future__ import annotations
 
 import sys
 import zipfile
+import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -450,7 +451,9 @@ def extraire_zip(chemin_zip: Path, dossier: Path) -> Path:
 
     Le zip contient un répertoire racine `Vues_Separees/` (toléré absent).
     N'extrait que les 10 fichiers exploités (~103 Mo au lieu de 110) ;
-    VuesIncompletes si l'un d'eux manque dans l'archive.
+    VuesIncompletes si l'un d'eux manque dans l'archive, ne se décompresse
+    pas, ou n'a pas au moins une ligne de données sous son en-tête (toutes en
+    ont des milliers).
     """
     dossier_csv = dossier / "Vues_Separees"
     dossier_csv.mkdir(parents=True, exist_ok=True)
@@ -463,8 +466,15 @@ def extraire_zip(chemin_zip: Path, dossier: Path) -> Path:
             raise VuesIncompletes(
                 f"vues CSV manquantes dans le zip HATVP : {manquants}")
         for nom, membre in membres.items():
-            with z.open(membre) as src, open(dossier_csv / nom, "wb") as out:
-                out.write(src.read())
+            try:
+                with z.open(membre) as src:
+                    octets = src.read()
+            except (zipfile.BadZipFile, zlib.error, EOFError,
+                    NotImplementedError) as e:
+                raise VuesIncompletes(f"vue {nom} illisible dans le zip HATVP : {e}") from e
+            if len(octets.strip().splitlines()) < 2:
+                raise VuesIncompletes(f"vue {nom} vide dans le zip HATVP")
+            (dossier_csv / nom).write_bytes(octets)
     return dossier_csv
 
 

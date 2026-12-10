@@ -29,8 +29,16 @@ test `test_vues_json_identiques_aux_vues_officielles` rejoue cette preuve sur
 la fixture.
 
 Seules les dix vues lues par `ingest_lobbying` sont écrites. Le JSON (~140 Mo)
-est lu publication par publication : la mémoire reste à la taille du texte,
-pas à celle de l'arbre Python (1,9 Go mesurés en le chargeant d'un bloc).
+est lu par blocs de 1 Mio, publication par publication : ~90 Mo de mémoire
+résidente mesurés sur le fichier du 10/12/2026, contre 1,9 Go en le chargeant
+d'un bloc (et 443 Mo avec des blocs de 4 Mio).
+
+CLÉS RENOMMÉES. La voie CSV échoue bruyamment quand une colonne change de nom
+(DuckDB ne la trouve pas). Ici, tout est lu par `.get` : une clé renommée
+viderait une colonne sans bruit, et le site publierait par exemple zéro
+organisation en défaut sous l'étiquette « liste officielle ». `CLES_EXIGEES`
+liste les clés que `construire` consomme : chacune doit apparaître au moins
+une fois dans le fichier, sinon l'échec est franc.
 """
 
 from __future__ import annotations
@@ -86,6 +94,27 @@ ENTETES = {
         "annee_fin", "montant_depense_inf", "montant_depense_sup", "ca_inf",
         "ca_sup"),
 }
+
+
+# Clés que les vues lues par `construire` consomment, par niveau du JSON.
+# `nomUsageHatvp` et `sigleHatvp` (une entité sur six) n'y sont pas : leur
+# absence ne fausse aucun compte, elle vide un nom d'usage.
+CLES_EXIGEES = frozenset({
+    "publication.denomination", "publication.identifiantNational",
+    "publication.typeIdentifiantNational", "publication.categorieOrganisation",
+    "publication.ville", "publication.pays", "publication.dateCessation",
+    "publication.datePremierePublication",
+    "publication.dateDernierePublicationActivite", "publication.activites",
+    "publication.exercices", "categorie.label",
+    "listes.listNiveauIntervention", "listes.listSecteursActivites",
+    "exercice.dateDebut", "exercice.dateFin", "exercice.defautDeclaration",
+    "exercice.publicationDate", "exercice.montantDepense",
+    "exercice.nombreSalaries", "exercice.chiffreAffaire", "exercice.activites",
+    "activite.publicationDate", "activite.identifiantFiche", "activite.objet",
+    "activite.domainesIntervention", "activite.actionsRepresentationInteret",
+    "action.actionsMenees", "action.decisionsConcernees", "action.observation",
+    "action.reponsablesPublics",
+})
 
 
 class JsonAgoraInvalide(RuntimeError):
@@ -164,13 +193,13 @@ class _Flux:
                 return self.texte[self.i:self.i + 1]
 
 
-def publications(chemin_json: Path, taille_bloc: int = 1 << 22) -> Iterator[dict]:
+def publications(chemin_json: Path, taille_bloc: int = 1 << 20) -> Iterator[dict]:
     """Les publications du JSON intégral, une à une, lu par blocs.
 
     Charger le fichier d'un bloc coûte 1,9 Go (arbre Python), et même le seul
     texte 1,3 Go (il contient des caractères hors du plan de base : 4 octets
-    par caractère). Lu par blocs de 4 Mio, la mémoire reste à la taille d'un
-    bloc et d'une publication.
+    par caractère). Lu par blocs de 1 Mio, la mémoire reste à la taille d'un
+    bloc et d'une publication (la plus grosse : 2,1 Mo).
     """
     decodeur = json.JSONDecoder()
     with open(chemin_json, "rb") as f:
@@ -216,8 +245,13 @@ def publications(chemin_json: Path, taille_bloc: int = 1 << 22) -> Iterator[dict
             raise JsonAgoraInvalide("JSON AGORA : contenu après la fin du document")
 
 
-def ecrire_vues(chemin_json: Path, dossier: Path) -> tuple[Path, dict]:
-    """Écrit les dix vues dans `dossier/Vues_Separees`, retourne (dossier, comptes)."""
+def ecrire_vues(chemin_json: Path, dossier: Path,
+                exiger_cles: bool = True) -> tuple[Path, dict]:
+    """Écrit les dix vues dans `dossier/Vues_Separees`, retourne (dossier, comptes).
+
+    `exiger_cles=False` ne sert qu'aux tests qui jouent un JSON minimal.
+    """
+    vues: set[str] = set()
     dossier_csv = Path(dossier) / "Vues_Separees"
     dossier_csv.mkdir(parents=True, exist_ok=True)
     comptes = {"publications": 0, "exercices": 0, "activites": 0, "actions": 0,
@@ -242,77 +276,94 @@ def ecrire_vues(chemin_json: Path, dossier: Path) -> tuple[Path, dict]:
         exe = sorties["15_exercices.csv"]
 
         id_ex = id_act = id_ari = n_mia = 0
-        for rid, p in enumerate(publications(chemin_json)):
-            categorie = p.get("categorieOrganisation") or {}
-            inf((
-                rid, _texte(p.get("adresse")), _texte(p.get("codePostal")),
-                _texte(p.get("dateCessation")),
-                _texte(p.get("dateDernierePublicationActivite")),
-                _texte(p.get("datePremierePublication")),
-                _booleen(p.get("declarationOrgaAppartenance")),
-                _booleen(p.get("declarationTiers")),
-                _texte(p.get("denomination")), _texte(p.get("identifiantNational")),
-                _booleen(p.get("isActivitesPubliees")),
-                _texte(p.get("lienPageFacebook")), _texte(p.get("lienPageLinkedin")),
-                _texte(p.get("lienPageTwitter")), _texte(p.get("lienSiteWeb")),
-                _texte(p.get("motifDesinscription")),
-                _texte(p.get("motivationDesinscription")),
-                _texte(p.get("nomUsageHatvp")), _texte(p.get("pays")),
-                _texte(p.get("sigleHatvp")), _texte(p.get("typeIdentifiantNational")),
-                _texte(p.get("ville")), _texte(categorie.get("label")),
-                _booleen(categorie.get("notifSansChiffreAffaire")),
-            ))
-            listes = p.get("activites") or {}
-            for niveau in listes.get("listNiveauIntervention") or []:
-                niv((niveau["label"], rid))
-            for secteur in listes.get("listSecteursActivites") or []:
-                sec((secteur["label"], rid))
-            for exercice in p.get("exercices") or []:
-                pc = exercice["publicationCourante"]
-                md, md_inf, md_sup = fourchette(pc.get("montantDepense"))
-                ca, ca_inf, ca_sup = fourchette(pc.get("chiffreAffaire"))
-                debut, fin = date_iso(pc.get("dateDebut")), date_iso(pc.get("dateFin"))
-                salaries = pc.get("nombreSalaries")
-                exe((
-                    id_ex, rid, debut, fin,
-                    _booleen(pc.get("noActivite")), _texte(pc.get("nombreActivite")),
-                    _booleen(pc.get("dispenseDeclaration")),
-                    _booleen(pc.get("activitesRIE")),
-                    _booleen(pc.get("defautDeclaration")),
-                    date_iso(pc.get("publicationDate")),
-                    _booleen(pc.get("hasNotChiffreAffaire")), md,
-                    "" if salaries is None else str(float(salaries)),
-                    _texte(pc.get("dateLd")), _texte(pc.get("commentaire")), ca,
-                    debut[:4], fin[:4], md_inf, md_sup, ca_inf, ca_sup,
+        try:
+            for rid, p in enumerate(publications(chemin_json)):
+                vues.update("publication." + k for k in p)
+                categorie = p.get("categorieOrganisation") or {}
+                vues.update("categorie." + k for k in categorie)
+                inf((
+                    rid, _texte(p.get("adresse")), _texte(p.get("codePostal")),
+                    _texte(p.get("dateCessation")),
+                    _texte(p.get("dateDernierePublicationActivite")),
+                    _texte(p.get("datePremierePublication")),
+                    _booleen(p.get("declarationOrgaAppartenance")),
+                    _booleen(p.get("declarationTiers")),
+                    _texte(p.get("denomination")), _texte(p.get("identifiantNational")),
+                    _booleen(p.get("isActivitesPubliees")),
+                    _texte(p.get("lienPageFacebook")), _texte(p.get("lienPageLinkedin")),
+                    _texte(p.get("lienPageTwitter")), _texte(p.get("lienSiteWeb")),
+                    _texte(p.get("motifDesinscription")),
+                    _texte(p.get("motivationDesinscription")),
+                    _texte(p.get("nomUsageHatvp")), _texte(p.get("pays")),
+                    _texte(p.get("sigleHatvp")), _texte(p.get("typeIdentifiantNational")),
+                    _texte(p.get("ville")), _texte(categorie.get("label")),
+                    _booleen(categorie.get("notifSansChiffreAffaire")),
                 ))
-                for activite in pc.get("activites") or []:
-                    ap = activite["publicationCourante"]
-                    act((id_act, id_ex, date_iso(ap.get("publicationDate")),
-                         _texte(ap.get("identifiantFiche")), _texte(ap.get("objet"))))
-                    for domaine in ap.get("domainesIntervention") or []:
-                        dom((domaine, id_act))
-                    for action in ap.get("actionsRepresentationInteret") or []:
-                        obs((id_ari, id_act, _texte(action.get("observation"))))
-                        autre_action = _texte(action.get("actionMeneeAutre"))
-                        for menee in action.get("actionsMenees") or []:
-                            ame((menee, id_ari, autre_action))
-                        for decision in action.get("decisionsConcernees") or []:
-                            dec((decision, id_ari))
-                        autre_resp = _texte(action.get("responsablePublicAutre"))
-                        # « reponsablesPublics » : orthographe de la HATVP ;
-                        # la forme corrigée est acceptée si elle la corrige.
-                        for valeur in (action.get("reponsablesPublics")
-                                       or action.get("responsablesPublics") or []):
-                            for resp, dpt in responsables(valeur):
-                                mia((id_ari, resp, dpt, autre_resp))
-                                n_mia += 1
-                        id_ari += 1
-                    id_act += 1
-                id_ex += 1
-            comptes["publications"] = rid + 1
+                listes = p.get("activites") or {}
+                vues.update("listes." + k for k in listes)
+                for niveau in listes.get("listNiveauIntervention") or []:
+                    niv((niveau["label"], rid))
+                for secteur in listes.get("listSecteursActivites") or []:
+                    sec((secteur["label"], rid))
+                for exercice in p.get("exercices") or []:
+                    pc = exercice["publicationCourante"]
+                    vues.update("exercice." + k for k in pc)
+                    md, md_inf, md_sup = fourchette(pc.get("montantDepense"))
+                    ca, ca_inf, ca_sup = fourchette(pc.get("chiffreAffaire"))
+                    debut, fin = date_iso(pc.get("dateDebut")), date_iso(pc.get("dateFin"))
+                    salaries = pc.get("nombreSalaries")
+                    exe((
+                        id_ex, rid, debut, fin,
+                        _booleen(pc.get("noActivite")), _texte(pc.get("nombreActivite")),
+                        _booleen(pc.get("dispenseDeclaration")),
+                        _booleen(pc.get("activitesRIE")),
+                        _booleen(pc.get("defautDeclaration")),
+                        date_iso(pc.get("publicationDate")),
+                        _booleen(pc.get("hasNotChiffreAffaire")), md,
+                        "" if salaries is None else str(float(salaries)),
+                        _texte(pc.get("dateLd")), _texte(pc.get("commentaire")), ca,
+                        debut[:4], fin[:4], md_inf, md_sup, ca_inf, ca_sup,
+                    ))
+                    for activite in pc.get("activites") or []:
+                        ap = activite["publicationCourante"]
+                        vues.update("activite." + k for k in ap)
+                        act((id_act, id_ex, date_iso(ap.get("publicationDate")),
+                             _texte(ap.get("identifiantFiche")), _texte(ap.get("objet"))))
+                        for domaine in ap.get("domainesIntervention") or []:
+                            dom((domaine, id_act))
+                        for action in ap.get("actionsRepresentationInteret") or []:
+                            vues.update("action." + k for k in action)
+                            obs((id_ari, id_act, _texte(action.get("observation"))))
+                            autre_action = _texte(action.get("actionMeneeAutre"))
+                            for menee in action.get("actionsMenees") or []:
+                                ame((menee, id_ari, autre_action))
+                            for decision in action.get("decisionsConcernees") or []:
+                                dec((decision, id_ari))
+                            autre_resp = _texte(action.get("responsablePublicAutre"))
+                            # « reponsablesPublics » : orthographe de la HATVP ;
+                            # la forme corrigée est acceptée si elle la corrige.
+                            for valeur in (action.get("reponsablesPublics")
+                                           or action.get("responsablesPublics") or []):
+                                for resp, dpt in responsables(valeur):
+                                    mia((id_ari, resp, dpt, autre_resp))
+                                    n_mia += 1
+                            id_ari += 1
+                        id_act += 1
+                    id_ex += 1
+                comptes["publications"] = rid + 1
+        except KeyError as e:
+            # clé indexée directement (`publicationCourante`, `label`) absente
+            raise JsonAgoraInvalide(f"clé attendue absente du JSON AGORA : {e}") from e
         comptes.update(exercices=id_ex, activites=id_act, actions=id_ari,
                        responsables=n_mia)
-    # Une clé renommée en amont viderait une vue sans erreur : on l'arrête ici.
+    # Une clé renommée en amont viderait une colonne sans erreur : on l'arrête ici.
+    if "action.responsablesPublics" in vues:
+        vues.add("action.reponsablesPublics")
+    absentes = sorted(CLES_EXIGEES - vues)
+    if exiger_cles and absentes:
+        raise JsonAgoraInvalide(
+            "clés attendues absentes de tout le JSON AGORA (renommées en amont ?) : "
+            + ", ".join(absentes))
     if comptes["actions"] and not comptes["responsables"]:
         raise JsonAgoraInvalide(
             f"{comptes['actions']} actions mais aucun responsable public : "
