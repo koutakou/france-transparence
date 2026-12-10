@@ -22,12 +22,14 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
+import duckdb
 import pytest
 import requests
 
 from pipelines import db, ingest_lobbying, lobbying_json
 from pipelines.ingest_lobbying import FICHIERS_REQUIS, construire, ecrire_db
 from pipelines.lobbying_json import (
+    CLES_EXIGEES,
     ENTETES,
     JsonAgoraInvalide,
     date_iso,
@@ -266,11 +268,74 @@ def _json_une_action(tmp_path, cle_responsables):
 
 def test_cle_des_responsables_renommee_en_amont(tmp_path):
     # orthographe corrigée par la HATVP : toujours lue
-    _, comptes = ecrire_vues(_json_une_action(tmp_path, "responsablesPublics"), tmp_path)
+    _, comptes = ecrire_vues(_json_une_action(tmp_path, "responsablesPublics"),
+                             tmp_path, exiger_cles=False)
     assert comptes["responsables"] == 1
     # clé disparue : la vue 13 serait vide sans erreur, on s'arrête
     with pytest.raises(JsonAgoraInvalide, match="reponsablesPublics"):
-        ecrire_vues(_json_une_action(tmp_path, None), tmp_path)
+        ecrire_vues(_json_une_action(tmp_path, None), tmp_path, exiger_cles=False)
+
+
+def test_orthographe_corrigee_sur_la_fixture_reelle(tmp_path, vues_json):
+    texte = FIXTURE_JSON.read_text(encoding="utf-8")
+    assert '"reponsablesPublics":' in texte
+    corrige = tmp_path / "corrige.json"
+    corrige.write_text(texte.replace('"reponsablesPublics":', '"responsablesPublics":'),
+                       encoding="utf-8")
+    dossier, _ = ecrire_vues(corrige, tmp_path / "c")
+    assert _par_cles_naturelles(dossier) == _par_cles_naturelles(vues_json[0])
+
+
+@pytest.mark.parametrize("cle", sorted(CLES_EXIGEES))
+def test_toute_cle_exigee_renommee_en_amont_arrete_le_repli(tmp_path, cle):
+    """Relecture du 10/12/2026 : `defautDeclaration` renommée vidait la liste
+    des organisations en défaut sans aucune erreur (0 alerte au lieu de 2)."""
+    nom = cle.split(".", 1)[1]
+    texte = FIXTURE_JSON.read_text(encoding="utf-8")
+    assert f'"{nom}":' in texte
+    renomme = tmp_path / "renomme.json"
+    renomme.write_text(texte.replace(f'"{nom}":', f'"{nom}Renommee":'), encoding="utf-8")
+    with pytest.raises(JsonAgoraInvalide, match=nom):
+        ecrire_vues(renomme, tmp_path)
+
+
+def test_champs_autre_et_ordre_des_actions(tmp_path):
+    """Ce que la fixture réelle ne porte pas : plusieurs actions dans une
+    fiche, et les champs « autre », recopiés sur chaque ligne de l'action."""
+    actions = [
+        {"reponsablesPublics": ["Membre du Gouvernement ou membre de cabinet "
+                                "ministériel - Economie et finances, Autres : à préciser"],
+         "responsablePublicAutre": "Ministère de l'industrie",
+         "decisionsConcernees": ["Lois, y compris constitutionnelles"],
+         "actionsMenees": ["Autres : à préciser", "Envoyer des pétitions, lettres ouvertes, tracts"],
+         "actionMeneeAutre": "Tribune", "observation": "première"},
+        {"reponsablesPublics": ["Collaborateur du Président de la République"],
+         "decisionsConcernees": [], "actionsMenees": [], "observation": "seconde"},
+    ]
+    pub = {"exercices": [{"publicationCourante": {
+        "dateDebut": "01-01-2025", "dateFin": "31-12-2025",
+        "activites": [{"publicationCourante": {
+            "publicationDate": "02/02/2025 à 10:00:00", "identifiantFiche": "F",
+            "objet": "o", "domainesIntervention": [],
+            "actionsRepresentationInteret": actions}}]}}]}
+    chemin = tmp_path / "a.json"
+    chemin.write_text(json.dumps({"publications": [pub]}), encoding="utf-8")
+    dossier, comptes = ecrire_vues(chemin, tmp_path, exiger_cles=False)
+    assert comptes["actions"] == 2
+    assert [(r["action_representation_interet_id"], r["activite_id"], r["observation"])
+            for r in _lire(dossier, "14_observations.csv")] == [
+        ("0", "0", "première"), ("1", "0", "seconde")]
+    assert [tuple(r.values()) for r in _lire(dossier, "13_ministeres_aai_api.csv")] == [
+        ("0", "Membre du Gouvernement ou membre de cabinet ministériel",
+         "Economie et finances", "Ministère de l'industrie"),
+        ("0", "Membre du Gouvernement ou membre de cabinet ministériel",
+         " Autres : à préciser", "Ministère de l'industrie"),
+        ("1", "Collaborateur du Président de la République", "", ""),
+    ]
+    assert [tuple(r.values()) for r in _lire(dossier, "10_actions_menees.csv")] == [
+        ("Autres : à préciser", "0", "Tribune"),
+        ("Envoyer des pétitions, lettres ouvertes, tracts", "0", "Tribune"),
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -318,6 +383,8 @@ def test_zip_complet_pas_de_repli(tmp_path, amont):
 
 @pytest.mark.parametrize("panne, motif", [
     ("vide", "zip publié sans toutes ses vues"),   # le cas du 09/12/2026
+    ("vue vide", "zip publié sans toutes ses vues"),
+    ("vue corrompue", "zip publié sans toutes ses vues"),
     ("illisible", "zip illisible"),
     ("injoignable", "zip injoignable"),
 ])
@@ -326,6 +393,20 @@ def test_repli_sur_le_json_et_origine_dite(tmp_path, amont, caplog, panne, motif
         amont[ingest_lobbying.URL_ZIP] = _zip(tmp_path / "vide.zip", {
             # ce que contenait le zip du 09/12/2026, CSV mis à part
             "Vues_Separees/documentation_vues_separees.xlsx": b"PK"})
+    elif panne in ("vue vide", "vue corrompue"):
+        vues = {f"Vues_Separees/{nom}": (FIXTURE_CSV / nom).read_bytes()
+                for nom in FICHIERS_REQUIS}
+        vues["Vues_Separees/15_exercices.csv"] = b"" if panne == "vue vide" else b"x" * 5000
+        chemin = _zip(tmp_path / "abime.zip", vues)
+        if panne == "vue corrompue":   # flux deflate cassé au milieu du membre
+            with zipfile.ZipFile(chemin, "w", zipfile.ZIP_DEFLATED) as z:
+                for nom, octets in vues.items():
+                    z.writestr(nom, octets)
+            brut = bytearray(chemin.read_bytes())
+            debut = brut.find(b"15_exercices.csv") + len("15_exercices.csv")
+            brut[debut:debut + 12] = b"\xff" * 12
+            chemin.write_bytes(bytes(brut))
+        amont[ingest_lobbying.URL_ZIP] = chemin
     elif panne == "illisible":
         (tmp_path / "abime.zip").write_bytes(b"<html>erreur</html>")
         amont[ingest_lobbying.URL_ZIP] = tmp_path / "abime.zip"
@@ -383,7 +464,8 @@ def test_vues_officielles_par_defaut_dans_les_notes(tmp_path):
         meta = conn.execute(
             "SELECT url, notes FROM meta_sources WHERE source_id = 'S4'").fetchone()
         assert meta["url"] == ingest_lobbying.URL_ZIP
-        assert "Vues séparées CSV" in meta["notes"]
+        assert "le JSON intégral ne sert qu'en repli" in meta["notes"]
+        assert "reconstruites" not in meta["notes"]
     finally:
         conn.close()
 
@@ -399,6 +481,9 @@ def test_csv_relisible_avec_retours_a_la_ligne(tmp_path):
            "adresse": "X\r\n13 17\r\n15 RUE PAGES", "exercices": []}
     chemin = tmp_path / "a.json"
     chemin.write_text(json.dumps({"publications": [pub]}), encoding="utf-8")
-    dossier, _ = ecrire_vues(chemin, tmp_path)
-    lignes = _lire(dossier, "1_informations_generales.csv")
-    assert len(lignes) == 1 and lignes[0]["adresse"] == "X\r\n13 17\r\n15 RUE PAGES"
+    dossier, _ = ecrire_vues(chemin, tmp_path, exiger_cles=False)
+    # relu comme le pipeline le relit : DuckDB, via `_rc`
+    lignes = duckdb.connect().execute(
+        f"SELECT denomination, adresse FROM {ingest_lobbying._rc(dossier, '1_informations_generales.csv')}"
+    ).fetchall()
+    assert lignes == [("X", "X\r\n13 17\r\n15 RUE PAGES")]
